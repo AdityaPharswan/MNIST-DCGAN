@@ -1,64 +1,145 @@
-# MNIST Digit Generation using DCGAN
+# 🧠 MNIST Digit Generation using DCGAN
 
-This project implements a Deep Convolutional Generative Adversarial Network (DCGAN) to generate realistic handwritten digits using the MNIST dataset. The model consists of a Generator that creates images from random noise and a Discriminator that learns to distinguish between real and fake images.
+This project implements a **Deep Convolutional Generative Adversarial Network (DCGAN)** to generate realistic handwritten digits using the **MNIST dataset**. The model consists of:
+
+* A **Generator** that creates images from random noise
+* A **Discriminator** that learns to distinguish between real and fake images
+
+---
 
 ## 📌 Project Overview
-- **Dataset**: MNIST (Handwritten Digits)
-- **Model Architecture**: Deep Convolutional GAN (DCGAN)
-- **Framework**: TensorFlow / Keras
-- **Goal**: Train a generator to produce recognizable digit images starting from random noise vectors.
+
+* **Dataset:** MNIST (Handwritten Digits)
+* **Model Architecture:** DCGAN
+* **Framework:** TensorFlow / Keras
+* **Goal:** Generate realistic handwritten digit images from random noise
+
+---
 
 ## 🛠️ Dependencies
-To run this project, you will need the following libraries:
 
-- Python 3.x
-- TensorFlow
-- NumPy
-- Matplotlib
+To run this project, install the following libraries:
 
-You can install the required packages using pip:
-example
+* Python 3.x
+* TensorFlow
+* NumPy
+* Matplotlib
+
+### Installation
+
 ```bash
 pip install tensorflow numpy matplotlib
 ```
 
+---
+
 ## 🚀 How to Run
-1.Clone the repository:
+
+### 1️⃣ Clone the Repository
+
 ```bash
-git clone [https://github.com/AdityaPharswan/MNIST-DCGAN.git](https://github.com/AdityaPharswan/MNIST-DCGAN.git)
+git clone https://github.com/AdityaPharswan/MNIST-DCGAN.git
 cd MNIST-DCGAN
 ```
-2.Open the Notebook: You can run the project using Jupyter Notebook or Google Colab.
+
+### 2️⃣ Open the Notebook
+
+You can run the project using **Jupyter Notebook** or **Google Colab**:
+
 ```bash
 jupyter notebook mnist_gan_.ipynb
 ```
-3.Train the Model: Execute the cells in the notebook to load the data, build the models, and start the training process. By default, the model trains for 50 epochs.
 
+### 3️⃣ Train the Model
 
-##🧠 Model Architecture
-Generator
-The generator takes a random noise vector (seed) as input and upsamples it using Conv2DTranspose layers to produce a 28x28x1 grayscale image.
+Run all the cells in the notebook to:
 
-Input: Random noise vector (shape: 100)
+* Load the dataset
+* Build the Generator and Discriminator
+* Train the GAN
 
-Layers: Dense, BatchNormalization, LeakyReLU, Conv2DTranspose
+By default, the model trains for **50 epochs**.
 
-Activation: tanh (for the final output layer)
+---
 
-Discriminator
-The discriminator is a Convolutional Neural Network (CNN) that classifies images as real (from the dataset) or fake (generated).
+## 🧠 Model Architecture
 
-Input: Image (shape: 28x28x1)
+### 🔹 Generator
 
-Layers: Conv2D, LeakyReLU, Dropout, Flatten, Dense
+The generator converts random noise into digit images.
 
-Output: Single probability score (Real vs. Fake)
+* **Input:** Random noise vector (100-dimensional)
+* **Layers:**
 
-📊 Results
-As training progresses, the generator learns to create increasingly clear digit images.
+  * Dense
+  * BatchNormalization
+  * LeakyReLU
+  * Conv2DTranspose
+* **Output Size:** 28 × 28 × 1
+* **Activation (Final Layer):** `tanh`
 
-Epoch 1: Random noise.
+---
 
-Epoch 50: Recognizable handwritten digits.
+### 🔹 Discriminator
 
-The final trained generator model is saved as generator_model.keras.
+The discriminator classifies images as real or fake.
+
+* **Input:** 28 × 28 × 1 grayscale image
+* **Layers:**
+
+  * Conv2D
+  * LeakyReLU
+  * Dropout
+  * Flatten
+  * Dense
+* **Output:** Probability score (Real / Fake)
+
+---
+
+## 📊 Results
+
+As training progresses, the generator improves its output quality.
+
+| Epoch | Output Quality |
+| ----- | -------------- |
+| 1     | Random Noise   |
+| 50    | Clear Digits   |
+
+After training, the generator is saved as:
+
+```bash
+generator_model.keras
+```
+
+---
+
+## 📁 Project Structure
+
+```
+MNIST-DCGAN/
+│
+├── mnist_gan_.ipynb
+├── generator_model.keras
+├── README.md
+└── requirements.txt (optional)
+```
+
+---
+
+## 🎯 Future Improvements
+
+* Train for more epochs for better quality
+* Add conditional GAN (cGAN) support
+* Improve image resolution
+* Deploy using Streamlit or Flask
+
+---
+
+If you want, I can also help you:
+
+✅ Add sample output images
+✅ Create `requirements.txt`
+✅ Optimize this for recruiters
+✅ Make a project report
+
+Just tell me 👍
